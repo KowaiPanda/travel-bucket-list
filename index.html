@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Bucket List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>My Dream Travel Bucket List</h1>
+        <p>A collection of places I dream of visiting one day!</p>
+    </header>
+
+    <main>
+        <section id="top-destinations">
+            <h2>Top 5 Dream Destinations</h2>
+            <ol>
+                <li>
+                    <strong>Tokyo, Japan</strong>
+                    <ul>
+                        <li>Visit the weeb lands of Akihabara</li>
+                        <li>Walk through the infamous Shibuya Crossing</li>
+                        <li>Enjoy the Tokyo Skytree experience</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Venice, Italy</strong>
+                    <ul>
+                        <li>Gondola ride through the canals</li>
+                        <li>Explore local cuisine at a traditional trattoria</li>
+                        <li>Visit the Colosseum</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Reykjavik, Iceland</strong>
+                    <ul>
+                        <li>Witness the Northern Lights (Aurora Borealis)</li>
+                        <li>Relax in the Blue Lagoon</li>
+                        <li>Explore the Golden Circle route</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Santorini, Greece</strong>
+                    <ul>
+                        <li>Watch the sunset in Oia</li>
+                        <li>Walk from Fira to Oia</li>
+                        <li>Relax on the red and black sand beaches</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Queenstown, New Zealand</strong>
+                    <ul>
+                        <li>Explore the enchanting glowworm caves</li>
+                        <li>Tour the Hobbiton movie set</li>
+                        <li>Take a cruise on Milford Sound</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <section id="destination-comparison">
+            <h2>Destination Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Place</th>
+                        <th>Best Time to Visit</th>
+                        <th>Budget (Per day)</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tokyo, Japan</td>
+                        <td>Spring or Autumn</td>
+                        <td>₹12000</td>
+                        <td>★★★★★</td>
+                    </tr>
+                    <tr>
+                        <td>Reykjavik, Iceland</td>
+                        <td>Summer</td>
+                        <td>₹18000</td>
+                        <td>★★★★★</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="gallery">
+            <h2>Destination Gallery</h2>
+            <div class="gallery-container">
+                <img src="./images/akihabara.jpg" alt="Bustling streets of Akihabara, Japan" draggable="true">
+                <img src="./images/colosseum.jpg" alt="The iconic Colosseum in Rome, Italy" draggable="true">
+                <img src="./images/glowworm.webp" alt="Glow Worm Caves in New Zealand" draggable="true">
+                <img src="./images/northern_lights.webp" alt="The Northern Lights over a snowy landscape in Iceland" draggable="true">
+                <img src="./images/hobbiton.jpg" alt="The Hobbiton movie set in New Zealand" draggable="true">
+                <img src="./images/sunset_oia.jpg" alt="The sunset view in Oia, Santorini, Greece" draggable="true">
+            </div>
+        </section>
+
+        <section id="drop-zone-section">
+            <p>A mock design for the drop zone functionality.</p>
+            <div id="drop-zone">
+                Drop your favorite destination image here!
+            </div>
+        </section>
+
+        <section id="trip-planner">
+            <h2>Plan Your Next Trip</h2>
+            <form>
+                <label for="travel-season">Preferred Travel Season:</label>
+                <select id="travel-season" name="season">
+                    <option value="spring">Spring</option>
+                    <option value="summer">Summer</option>
+                    <option value="autumn">Autumn</option>
+                    <option value="winter">Winter</option>
+                </select>
+
+                <label for="trip-date">Planned Trip Date:</label>
+                <input type="date" id="trip-date" name="trip-date">
+
+                <label for="budget">Budget Preference (₹30000 - ₹300000):</label>
+                <span id="budget-value"></span>
+                <input type="range" id="budget" name="budget" min="30000" max="300000" step="1000" value="30000">
+    
+                <button type="submit">Submit Plan</button>
+            </form>
+        </section>
+
+        <section id="media">
+            <h2>Media Section!</h2>
+            <div class="media-item">
+                <h3>Background Music</h3>
+                <p>Chill music to listen to while planning your trip.</p>
+                <audio controls loop>
+                    <source src="./audio/lost_in_the_snow_wave.ogg" type="audio/ogg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <div class="media-item">
+                <h3>Travel Video</h3>
+                <p>A short video to serve as inspiration for your next travel adventure.</p>
+                <iframe 
+                    width="560" 
+                    height="315" 
+                    src="https://www.youtube.com/embed/amXl7FG7J4c?si=oOTmtdBAqR_--jZd" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Travel Bucket List</p>
+    </footer>
+
+</body>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const budgetRange = document.getElementById('budget');
+    const budgetValue = document.getElementById('budget-value');
+    if (budgetRange && budgetValue) {
+        budgetValue.textContent = `₹${Number(budgetRange.value).toLocaleString()}`;
+        budgetRange.addEventListener('input', function() {
+            budgetValue.textContent = `₹${Number(budgetRange.value).toLocaleString()}`;
+        });
+    }
+});
+</script>
+</html>
